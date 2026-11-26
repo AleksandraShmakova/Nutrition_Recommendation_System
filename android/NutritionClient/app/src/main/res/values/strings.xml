@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">NutritionClient</string>
+    <string-array name="genders">
+        <item>male</item>
+        <item>female</item>
+    </string-array>
+
+    <string-array name="races">
+        <item>white</item>
+        <item>black</item>
+        <item>mexican_american</item>
+        <item>other_hispanic</item>
+        <item>other_race</item>
+    </string-array>
+
+    <string-array name="goals">
+        <item>похудение</item>
+        <item>набор массы</item>
+        <item>поддержание</item>
+    </string-array>
+</resources>

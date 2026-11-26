@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <EditText
+            android:id="@+id/etAge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Возраст (например, 30)"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etHeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Рост в см (например, 170)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/etWeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Вес в кг (например, 80)"
+            android:inputType="numberDecimal" />
+
+        <!-- Пол -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Пол:" android:layout_marginTop="8dp"/>
+        <Spinner
+            android:id="@+id/spinnerGender"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/genders"/>
+
+        <!-- Раса -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Раса:" android:layout_marginTop="8dp"/>
+        <Spinner
+            android:id="@+id/spinnerRace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/races"/>
+
+        <!-- Цель -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Цель:" android:layout_marginTop="8dp"/>
+        <Spinner
+            android:id="@+id/spinnerGoal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/goals"/>
+
+        <!-- Диабет -->
+        <Switch
+            android:id="@+id/switchDiabetes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Есть диабет?"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Аллергии -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Аллергии:" android:layout_marginTop="8dp"/>
+        <CheckBox android:id="@+id/cbGluten" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Глютен"/>
+        <CheckBox android:id="@+id/cbLactose" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Лактоза"/>
+        <CheckBox android:id="@+id/cbNuts" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Орехи"/>
+
+        <Button
+            android:id="@+id/btnGenerate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Сгенерировать рацион"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Здесь будет результат..."
+            android:textSize="14sp"
+            android:layout_marginTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

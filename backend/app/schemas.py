@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import List
 
 class ProfileCreate(BaseModel):
     age: int
@@ -8,6 +9,7 @@ class ProfileCreate(BaseModel):
     race: str = "other_race"
     goal: str
     has_diabetes: bool = False
+    allergies: List[str] = []  # <-- НОВОЕ ПОЛЕ
 
 class RationResponse(BaseModel):
     ration_id: int

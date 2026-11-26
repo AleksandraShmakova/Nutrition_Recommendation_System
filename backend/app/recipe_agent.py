@@ -82,7 +82,7 @@ def _generate_recipe_with_gpt(context: str, products: list, diet_type: str) -> l
     """
     product_names = ", ".join([p['name'] for p in products])
     prompt = (
-        f"Ты — диетолог. На основе следующей информации из интернета составь 2 простых рецепта. "
+        f"Ты — диетолог. На основе следующей информации из интернета составь 5 простых рецептов. "
         f"Продукты: {product_names}. Тип рациона: {diet_type}.\n\n"
         f"Информация из интернета:\n{context}\n\n"
         f"Ответ дай в формате JSON: список объектов с полями 'title', 'instructions', 'ingredients'. "
