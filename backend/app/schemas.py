@@ -17,3 +17,4 @@ class RationResponse(BaseModel):
     target_carbs: float
     diet_type: str
     products: list
+    recipes: list
