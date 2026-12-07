@@ -72,8 +72,8 @@
             android:id="@+id/btnGenerate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Получить рацион"
-            android:layout_marginTop="16dp" />
+            android:text="Сформировать меню">
+		</Button>
 
         <TextView
             android:id="@+id/tvResult"
