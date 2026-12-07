@@ -56,6 +56,12 @@ def generate_ration(profile: ProfileCreate, db: Session = Depends(get_db)):
         products_result = db.execute(products_query).fetchall()
         products = [{"id": row[0], "name": row[1], "proteins": float(row[2])} for row in products_result]
 
+        # --- ИТЕРАЦИЯ 1: FIX ---
+        if not products:
+            raise HTTPException(status_code=404,
+                                detail="Не найдено продуктов, подходящих под фильтры. Попробуйте изменить параметры.")
+        # -----------------------
+
         # 5. Вызов агента
         recipes = find_recipes(db, ration_id, products, diet_type)
 
