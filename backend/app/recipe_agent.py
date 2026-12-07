@@ -125,9 +125,10 @@ def _generate_recipe_with_gpt(context: str, products: list, diet_type: str) -> l
         }]
 
 
-def find_recipes(db: Session, ration_id: int, products: list, diet_type: str) -> list:
+def find_recipes(db: Session, ration_id: int, products: list, diet_type: str, meal_type: str = None) -> list:
     """
-    Главная функция агента: проверка кэша → поиск в интернете → генерация → сохранение.
+    Главная функция агента.
+    meal_type: 'Завтрак', 'Обед', 'Ужин' или 'Перекус' (опционально).
     """
     # 1. Проверка кэша
     cache_query = text("SELECT title, instructions, source_url FROM ration_recipes WHERE ration_id = :r_id")
@@ -140,7 +141,12 @@ def find_recipes(db: Session, ration_id: int, products: list, diet_type: str) ->
     # 2. Поиск в интернете
     print(f"Агент: кэш пуст, ищем в интернете для рациона {ration_id}")
     product_names = ", ".join([p['name'] for p in products[:2]])
-    query = f"рецепт с {product_names} для {diet_type} рациона"
+    # --- ИТЕРАЦИЯ 2: FEATURE (поддержка meal_type) ---
+    if meal_type:
+        query = f"{meal_type.lower()} рецепт с {product_names} для {diet_type} рациона"
+    else:
+        query = f"рецепт с {product_names} для {diet_type} рациона"
+    # -------------------------------------------------
 
     context = _search_web(query)
 
